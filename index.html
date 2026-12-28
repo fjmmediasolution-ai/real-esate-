@@ -1,0 +1,2672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Korvexa Property ERP — Manage • Grow • Succeed</title>
+<style>
+  :root {
+    --bg-cream: #f8f4ea;
+    --card-cream: #fbf8f0;
+    --card-border: #e5d8b8;
+    --black-deep: #111111;
+    --black-card: #161616;
+    --black-soft: #222222;
+    --gold-light: #ebd07e;
+    --gold-mid: #c7982c;
+    --gold-dark: #946c15;
+    --gold-pale: #dfc274;
+    --text-dark: #181818;
+    --text-muted: #66635b;
+    --green-badge: #2c9c56;
+    --amber-badge: #d99c1d;
+    --red-badge: #d93829;
+    --due-bg: #fde0dc;
+    --due-text: #c93b2b;
+    --pending-bg: #f9ebc2;
+    --pending-text: #9b6f0c;
+    --paid-bg: #dcf5e6;
+    --paid-text: #1c7c42;
+    --shadow-soft: 0 4px 16px rgba(24, 18, 6, 0.06);
+    --shadow-card: 0 6px 20px rgba(20, 15, 5, 0.08);
+    --radius-lg: 14px;
+    --radius-md: 10px;
+    --radius-sm: 8px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg-cream);
+    color: var(--text-dark);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Layout Shell */
+  .erp-shell {
+    display: flex;
+    min-height: 100vh;
+    position: relative;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    width: 248px;
+    min-width: 248px;
+    background: linear-gradient(180deg, #0d0d0d 0%, #161513 70%, #12100c 100%);
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    z-index: 50;
+    transition: transform 0.25s ease, width 0.25s ease;
+    overflow: hidden;
+    border-right: 1px solid #2b2415;
+  }
+
+  .sidebar.collapsed {
+    width: 0;
+    min-width: 0;
+    border-right: none;
+  }
+
+  .sidebar-skyline {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 130px;
+    pointer-events: none;
+    opacity: 0.22;
+    z-index: 0;
+  }
+
+  .brand-box {
+    padding: 22px 18px 18px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .logo-monogram {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 6px;
+  }
+
+  .brand-name {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 20px;
+    letter-spacing: 3px;
+    font-weight: 600;
+    color: #ffffff;
+    line-height: 1.1;
+  }
+
+  .brand-sub {
+    font-size: 10px;
+    letter-spacing: 4.5px;
+    color: #d6c59c;
+    margin-top: 4px;
+    font-weight: 500;
+  }
+
+  .nav-list {
+    flex: 1;
+    padding: 6px 12px 16px;
+    overflow-y: auto;
+    position: relative;
+    z-index: 2;
+  }
+
+  .nav-list::-webkit-scrollbar {
+    width: 4px;
+  }
+  .nav-list::-webkit-scrollbar-thumb {
+    background: #3a3220;
+    border-radius: 4px;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 9px 13px;
+    margin-bottom: 3px;
+    border-radius: 9px;
+    color: #e7e3d8;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    user-select: none;
+    white-space: nowrap;
+  }
+
+  .nav-item svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.8;
+  }
+
+  .nav-item:hover {
+    background: rgba(212, 168, 62, 0.13);
+    color: #f3d783;
+  }
+
+  .nav-item.active {
+    background: linear-gradient(135deg, #ebd07e 0%, #c7982c 55%, #a97d1d 100%);
+    color: #14110a;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(199, 152, 44, 0.35);
+  }
+
+  .nav-chevron {
+    margin-left: auto;
+    opacity: 0.7;
+    font-size: 12px;
+  }
+
+  .nav-divider {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.1);
+    margin: 12px 10px;
+  }
+
+  /* Main Area */
+  .main-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    position: relative;
+    background: linear-gradient(180deg, #faf7ef 0%, #f6f1e4 100%);
+  }
+
+  /* Top Header with Gold Swoop */
+  .top-header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 24px 12px;
+    background: #ffffff;
+    border-bottom: 1px solid #eadec3;
+    overflow: hidden;
+    gap: 16px;
+  }
+
+  .header-swoop {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 560px;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hamburger-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #1c1c1c;
+    transition: background 0.15s;
+  }
+  .hamburger-btn:hover {
+    background: #f2ece0;
+  }
+
+  .header-title-block h1 {
+    font-size: 23px;
+    font-weight: 800;
+    color: #151515;
+    letter-spacing: -0.3px;
+    line-height: 1.15;
+  }
+
+  .header-subtitle {
+    font-size: 13px;
+    color: #3a362e;
+    font-weight: 500;
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .header-subtitle span.dot {
+    color: var(--gold-mid);
+    font-size: 14px;
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    position: relative;
+    z-index: 3;
+  }
+
+  .admin-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #ffffff;
+    border: 1px solid #dfd3b5;
+    padding: 6px 14px;
+    border-radius: 24px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #1a1a1a;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    position: relative;
+  }
+  .admin-pill:hover {
+    border-color: var(--gold-mid);
+  }
+
+  .header-sep {
+    width: 1px;
+    height: 28px;
+    background: #d8ccb0;
+  }
+
+  .notif-btn {
+    position: relative;
+    background: #ffffff;
+    border: 1px solid #e7dcc0;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #181818;
+  }
+  .notif-btn:hover {
+    border-color: var(--gold-mid);
+  }
+
+  .notif-badge {
+    position: absolute;
+    top: -3px;
+    right: -3px;
+    background: #d93829;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    min-width: 17px;
+    height: 17px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #fff;
+  }
+
+  .datetime-pill {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid #e4d8bb;
+    padding: 5px 13px;
+    border-radius: 10px;
+    font-size: 11.5px;
+    line-height: 1.3;
+    color: #222;
+  }
+  .datetime-pill strong {
+    display: block;
+    font-weight: 700;
+  }
+
+  /* Popovers */
+  .popover-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    width: 270px;
+    background: #ffffff;
+    border: 1px solid #dfd3b5;
+    border-radius: 12px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.14);
+    padding: 10px;
+    z-index: 100;
+    display: none;
+  }
+  .popover-menu.show {
+    display: block;
+  }
+
+  /* Content Container */
+  .content-body {
+    flex: 1;
+    padding: 18px 24px 20px;
+  }
+
+  /* KPI Row */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+
+  .kpi-card {
+    background: linear-gradient(180deg, #fcfaf3 0%, #f5efe0 100%);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-lg);
+    padding: 14px 14px 10px;
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .kpi-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #c7982c, #ebd07e, #c7982c);
+    opacity: 0.75;
+  }
+  .kpi-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card);
+  }
+
+  .kpi-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .kpi-icon {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #181818;
+    flex-shrink: 0;
+  }
+
+  .kpi-label {
+    font-size: 12.5px;
+    color: #46423a;
+    font-weight: 500;
+    margin-bottom: 2px;
+  }
+
+  .kpi-value {
+    font-size: 22px;
+    font-weight: 800;
+    color: #111111;
+    letter-spacing: -0.4px;
+    line-height: 1.15;
+  }
+
+  .kpi-footer {
+    background: rgba(230, 217, 188, 0.45);
+    border-radius: 7px;
+    padding: 5px 10px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: #2b271e;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .kpi-footer:hover {
+    background: rgba(199, 152, 44, 0.28);
+  }
+
+  /* Dashboard Middle & Bottom Grids */
+  .dash-middle-grid {
+    display: grid;
+    grid-template-columns: 1.12fr 0.78fr 1.38fr;
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+
+  .dash-bottom-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.4fr;
+    gap: 16px;
+  }
+
+  /* Panel Card with Black Header */
+  .panel-card {
+    background: #ffffff;
+    border: 1px solid #e5dac0;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .panel-header {
+    background: linear-gradient(90deg, #121212 0%, #1e1c18 100%);
+    color: #ffffff;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .panel-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.1px;
+  }
+
+  .panel-action-btn, .panel-select {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(235, 208, 126, 0.45);
+    color: #f3e6c1;
+    padding: 4px 11px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+    transition: all 0.15s;
+  }
+  .panel-action-btn:hover, .panel-select:hover {
+    background: rgba(235, 208, 126, 0.22);
+    color: #ffffff;
+  }
+  .panel-select option {
+    background: #1a1a1a;
+    color: #fff;
+  }
+
+  .panel-body {
+    padding: 14px 16px;
+    flex: 1;
+  }
+
+  /* Chart Legends */
+  .chart-legend {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #2b2924;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  /* Donut Section */
+  .donut-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    height: 100%;
+    min-height: 195px;
+  }
+  .donut-svg-box {
+    position: relative;
+    width: 152px;
+    height: 152px;
+    flex-shrink: 0;
+    margin: 0 auto;
+  }
+  .donut-center-text {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+  }
+  .donut-center-num {
+    font-size: 26px;
+    font-weight: 800;
+    color: #141414;
+    line-height: 1;
+  }
+  .donut-center-sub {
+    font-size: 12px;
+    color: #555;
+    font-weight: 600;
+    margin-top: 2px;
+  }
+  .donut-legend-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: 12.5px;
+    padding-right: 4px;
+  }
+  .donut-leg-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    line-height: 1.25;
+  }
+  .donut-leg-item .legend-dot {
+    margin-top: 3px;
+    flex-shrink: 0;
+  }
+  .donut-leg-title {
+    font-weight: 600;
+    color: #222;
+  }
+  .donut-leg-count {
+    font-weight: 700;
+    color: #111;
+    display: block;
+  }
+
+  /* Installments Table */
+  .erp-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  .erp-table th {
+    text-align: left;
+    padding: 8px 6px;
+    font-weight: 700;
+    color: #1a1a1a;
+    border-bottom: 1.5px solid #e7dec8;
+    white-space: nowrap;
+  }
+  .erp-table td {
+    padding: 10px 6px;
+    border-bottom: 1px solid #f2ecde;
+    color: #26241f;
+    vertical-align: middle;
+  }
+  .erp-table tr:last-child td {
+    border-bottom: none;
+  }
+  .erp-table tbody tr:hover {
+    background: #fcf9f0;
+  }
+
+  .status-pill {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: center;
+    min-width: 60px;
+  }
+  .status-due { background: var(--due-bg); color: var(--due-text); }
+  .status-pending { background: var(--pending-bg); color: var(--pending-text); }
+  .status-paid { background: var(--paid-bg); color: var(--paid-text); }
+
+  /* Recent Activities */
+  .activity-list {
+    display: flex;
+    flex-direction: column;
+  }
+  .activity-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 2px;
+    border-bottom: 1px solid #f1ebdd;
+  }
+  .activity-item:last-child {
+    border-bottom: none;
+  }
+  .act-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    flex-shrink: 0;
+    font-weight: 700;
+  }
+  .act-green { background: #2ca05a; }
+  .act-blue { background: #2d76d6; }
+  .act-gold { background: #d59d21; }
+  .act-purple { background: #6b45b8; }
+
+  .act-content {
+    flex: 1;
+    min-width: 0;
+  }
+  .act-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #181818;
+  }
+  .act-desc {
+    font-size: 12px;
+    color: #59554c;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .act-time {
+    font-size: 11.5px;
+    color: #6b675e;
+    white-space: nowrap;
+  }
+
+  /* Featured Properties */
+  .featured-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .prop-card {
+    background: #fcfaf4;
+    border: 1px solid #e5dac0;
+    border-radius: 11px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .prop-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+  }
+
+  .prop-thumb {
+    position: relative;
+    height: 110px;
+    background: #dfe9f2;
+    overflow: hidden;
+  }
+  .prop-thumb svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .prop-badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    padding: 3px 10px;
+    border-radius: 14px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+  }
+  .badge-available { background: var(--green-badge); }
+  .badge-reserved { background: var(--amber-badge); }
+  .badge-sold { background: var(--red-badge); }
+
+  .prop-info {
+    padding: 9px 10px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .prop-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #161616;
+  }
+  .prop-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11.5px;
+    gap: 4px;
+  }
+  .prop-loc {
+    color: #4f4b42;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .prop-price {
+    font-weight: 800;
+    color: #151515;
+    white-space: nowrap;
+  }
+  .gold-btn {
+    background: linear-gradient(135deg, #c7982c 0%, #9b7117 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 7px;
+    padding: 7px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    transition: filter 0.15s;
+  }
+  .gold-btn:hover {
+    filter: brightness(1.08);
+  }
+
+  /* Footer */
+  .erp-footer {
+    position: relative;
+    background: #ffffff;
+    border-top: 1px solid #e6dabf;
+    padding: 12px 26px 12px 180px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    overflow: hidden;
+    min-height: 70px;
+  }
+
+  .footer-swoop {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 240px;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .footer-logo-text {
+    text-align: center;
+    line-height: 1.1;
+  }
+  .footer-logo-text .f-main {
+    font-family: Georgia, serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #161616;
+  }
+  .footer-logo-text .f-sub {
+    font-size: 8px;
+    letter-spacing: 3px;
+    color: #555;
+  }
+
+  .footer-divider {
+    width: 1px;
+    height: 36px;
+    background: #d8ccb0;
+  }
+
+  .footer-tagline {
+    font-size: 14px;
+    font-style: italic;
+    color: #1e1c18;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+
+  .footer-features {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .footer-feat {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #1c1c1c;
+    line-height: 1.25;
+  }
+
+  /* Sub-views (Modules) */
+  .module-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .search-input, .form-control {
+    padding: 8px 12px;
+    border: 1px solid #d9ccb0;
+    border-radius: 8px;
+    font-size: 13px;
+    background: #fff;
+    color: #181818;
+    outline: none;
+  }
+  .search-input:focus, .form-control:focus {
+    border-color: var(--gold-mid);
+  }
+  .btn-dark {
+    background: #181818;
+    color: #f3d783;
+    border: 1px solid #3c321d;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-dark:hover {
+    background: #27241e;
+  }
+  .btn-sm {
+    padding: 4px 9px;
+    font-size: 11.5px;
+    border-radius: 6px;
+    cursor: pointer;
+    border: 1px solid #d5c6a1;
+    background: #faf6eb;
+    font-weight: 600;
+  }
+  .btn-sm:hover {
+    background: #ebd07e;
+    color: #141414;
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(12, 10, 6, 0.58);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    padding: 16px;
+  }
+  .modal-backdrop.open {
+    display: flex;
+  }
+  .modal-box {
+    background: #ffffff;
+    border: 1px solid #dfd3b5;
+    border-radius: 14px;
+    width: 100%;
+    max-width: 480px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    animation: popIn 0.16s ease-out;
+  }
+  @keyframes popIn {
+    from { transform: scale(0.95); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  .modal-head {
+    background: #151515;
+    color: #fff;
+    padding: 13px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .modal-head h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #f3d783;
+  }
+  .modal-close {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 20px;
+    cursor: pointer;
+    line-height: 1;
+  }
+  .modal-body {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 75vh;
+    overflow-y: auto;
+  }
+  .form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: #333;
+  }
+  .form-group .form-control {
+    width: 100%;
+  }
+
+  /* Tooltip */
+  .chart-tooltip {
+    position: fixed;
+    background: #161616;
+    color: #f6e7be;
+    padding: 6px 10px;
+    border-radius: 7px;
+    font-size: 11.5px;
+    font-weight: 600;
+    pointer-events: none;
+    z-index: 300;
+    border: 1px solid #c7982c;
+    display: none;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    background: #151515;
+    color: #f3d783;
+    border: 1px solid #c7982c;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    z-index: 400;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    display: none;
+  }
+
+  /* Responsive */
+  @media (max-width: 1200px) {
+    .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .dash-middle-grid { grid-template-columns: 1fr 1fr; }
+    .dash-middle-grid > :last-child { grid-column: 1 / -1; }
+    .dash-bottom-grid { grid-template-columns: 1fr; }
+    .erp-footer { padding-left: 24px; flex-wrap: wrap; }
+    .footer-swoop { display: none; }
+  }
+  @media (max-width: 860px) {
+    .sidebar {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+    }
+    .sidebar.mobile-hidden {
+      transform: translateX(-100%);
+    }
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .dash-middle-grid { grid-template-columns: 1fr; }
+    .featured-grid { grid-template-columns: 1fr; }
+    .header-right .datetime-pill { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="erp-shell">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand-box">
+      <div class="logo-monogram">
+        <!-- Stylized KS Gold & Silver Monogram -->
+        <svg width="56" height="46" viewBox="0 0 64 52" fill="none">
+          <defs>
+            <linearGradient id="goldGrad" x1="0" y1="0" x2="64" y2="52" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#f7df8d"/>
+              <stop offset="50%" stop-color="#c9982b"/>
+              <stop offset="100%" stop-color="#8b6211"/>
+            </linearGradient>
+            <linearGradient id="silverGrad" x1="0" y1="0" x2="0" y2="52" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="100%" stop-color="#b8b8b8"/>
+            </linearGradient>
+          </defs>
+          <path d="M12 8H20V44H12V8Z" fill="url(#silverGrad)"/>
+          <path d="M20 26L36 8H45L28 26L45 44H35L20 28V26Z" fill="url(#silverGrad)"/>
+          <path d="M35 12C35 8 40 6 46 7C51 8 54 11 54 15H46C46 13 44 12 41 12C38 12 37 14 37 16C37 21 55 21 55 34C55 41 49 46 40 46C32 46 28 41 28 36H36C36 39 38 40 42 40C45 40 47 38 47 35C47 28 30 28 30 17C30 15 32 13 35 12Z" fill="url(#goldGrad)"/>
+        </svg>
+      </div>
+      <div class="brand-name">KORVEXA</div>
+      <div class="brand-sub">SOLUTION</div>
+    </div>
+
+    <nav class="nav-list" id="navList"></nav>
+
+    <!-- Golden City Skyline Silhouette -->
+    <svg class="sidebar-skyline" viewBox="0 0 248 130" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="skyGold" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#d4a83e"/>
+          <stop offset="100%" stop-color="#2a200a"/>
+        </linearGradient>
+      </defs>
+      <path d="M0 130 V90 H18 V65 H34 V130 H40 V45 H58 V25 H74 V50 H85 V130 H92 V70 H112 V35 H132 V72 H142 V130 H150 V55 H172 V18 H192 V60 H205 V130 H212 V80 H232 V48 H248 V130 Z" fill="url(#skyGold)"/>
+    </svg>
+  </aside>
+
+  <!-- MAIN WRAPPER -->
+  <div class="main-wrapper">
+    <!-- TOP HEADER -->
+    <header class="top-header">
+      <!-- Gold Decorative Swoop Top Right -->
+      <svg class="header-swoop" viewBox="0 0 560 90" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="topSwoopGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#c9982c"/>
+            <stop offset="55%" stop-color="#ebd07e" stop-opacity="0.55"/>
+            <stop offset="100%" stop-color="#f5ecd4" stop-opacity="0.3"/>
+          </linearGradient>
+        </defs>
+        <path d="M0 0 H560 V90 H280 C180 90 130 22 0 0 Z" fill="url(#topSwoopGrad)" opacity="0.55"/>
+        <path d="M70 0 C165 25 220 75 340 82 L560 85 V90 H320 C195 85 130 24 40 0 Z" fill="#c7982c" opacity="0.85"/>
+      </svg>
+
+      <div class="header-left">
+        <button class="hamburger-btn" id="toggleSidebarBtn" title="Toggle Menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+        <div class="header-title-block">
+          <h1 id="pageHeaderTitle">Korvexa Property ERP</h1>
+          <div class="header-subtitle">
+            Manage <span class="dot">•</span> Grow <span class="dot">•</span> Succeed
+          </div>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div style="position:relative">
+          <div class="admin-pill" id="adminBtn">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="#181818">
+              <circle cx="12" cy="8" r="4.5"/>
+              <path d="M4 20c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/>
+            </svg>
+            <span>Admin</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </div>
+          <div class="popover-menu" id="adminPopover" style="width:190px">
+            <div style="padding:6px 8px;font-size:12px;color:#666;border-bottom:1px solid #eee;margin-bottom:4px">
+              Signed in as <strong>Super Admin</strong>
+            </div>
+            <div class="nav-item" style="color:#222" onclick="switchView('settings');closePopovers()">Settings</div>
+            <div class="nav-item" style="color:#222" onclick="switchView('staff');closePopovers()">Staff & Users</div>
+            <div class="nav-item" style="color:#c93b2b" onclick="triggerLogout()">Logout</div>
+          </div>
+        </div>
+
+        <div class="header-sep"></div>
+
+        <div style="position:relative">
+          <button class="notif-btn" id="notifBtn" title="Notifications">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#181818">
+              <path d="M12 22c1.1 0 2-.9 2-2h-4a2 2 0 002 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4a1.5 1.5 0 00-3 0v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
+            </svg>
+            <span class="notif-badge" id="notifCount">3</span>
+          </button>
+          <div class="popover-menu" id="notifPopover">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:4px 6px 8px;border-bottom:1px solid #eee">
+              <strong style="font-size:13px">Notifications</strong>
+              <button class="btn-sm" onclick="markAllNotifRead()">Mark Read</button>
+            </div>
+            <div id="notifPopoverList" style="font-size:12px;margin-top:6px"></div>
+          </div>
+        </div>
+
+        <div class="datetime-pill">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#181818" stroke-width="2">
+            <rect x="3" y="4" width="18" height="18" rx="2"/>
+            <line x1="16" y1="2" x2="16" y2="6"/>
+            <line x1="8" y1="2" x2="8" y2="6"/>
+            <line x1="3" y1="10" x2="21" y2="10"/>
+          </svg>
+          <div>
+            <strong id="headerDate">Sat, Dec 20, 2026</strong>
+            <span id="headerTime">10:15 AM</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- DYNAMIC VIEW CONTAINER -->
+    <main class="content-body" id="mainContent"></main>
+
+    <!-- FOOTER -->
+    <footer class="erp-footer">
+      <svg class="footer-swoop" viewBox="0 0 240 80" preserveAspectRatio="none">
+        <path d="M0 80 V18 C55 24 95 64 185 80 Z" fill="#141414"/>
+        <path d="M0 32 C65 38 115 70 220 80 H180 C105 70 60 35 0 20 Z" fill="#c9982c"/>
+        <path d="M0 45 C50 50 95 72 155 80 H0 Z" fill="#ebd07e" opacity="0.4"/>
+      </svg>
+
+      <div class="footer-brand">
+        <svg width="42" height="34" viewBox="0 0 64 52" fill="none">
+          <path d="M12 8H20V44H12V8Z" fill="#1d1d1d"/>
+          <path d="M20 26L36 8H45L28 26L45 44H35L20 28V26Z" fill="#1d1d1d"/>
+          <path d="M35 12C35 8 40 6 46 7C51 8 54 11 54 15H46C46 13 44 12 41 12C38 12 37 14 37 16C37 21 55 21 55 34C55 41 49 46 40 46C32 46 28 41 28 36H36C36 39 38 40 42 40C45 40 47 38 47 35C47 28 30 28 30 17C30 15 32 13 35 12Z" fill="#c9982c"/>
+        </svg>
+        <div class="footer-logo-text">
+          <div class="f-main">KORVEXA</div>
+          <div class="f-sub">SOLUTION</div>
+        </div>
+        <div class="footer-divider"></div>
+        <div class="footer-tagline">
+          Smarter Property Management<br>for a Better Tomorrow
+        </div>
+      </div>
+
+      <div class="footer-features">
+        <div class="footer-divider"></div>
+        <div class="footer-feat">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="#1a1a1a">
+            <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
+            <path d="M10 14.5l-2.5-2.5 1.4-1.4 1.1 1.1 3.6-3.6 1.4 1.4-5 5z" fill="#ebd07e"/>
+          </svg>
+          <span>Secure<br>&amp; Reliable</span>
+        </div>
+        <div class="footer-divider"></div>
+        <div class="footer-feat">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2">
+            <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/>
+            <polyline points="12 16 12 11" stroke="#c9982c" stroke-width="2.2"/>
+            <polyline points="9.5 13.5 12 11 14.5 13.5" stroke="#c9982c" stroke-width="2.2"/>
+          </svg>
+          <span>Online + Offline<br>Access</span>
+        </div>
+        <div class="footer-divider"></div>
+        <div class="footer-feat">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2">
+            <path d="M3 18v-6a9 9 0 0 1 18 0v6"/>
+            <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"/>
+            <path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
+          </svg>
+          <span>Dedicated<br>Support</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="modalTitle">Details</h3>
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<div class="chart-tooltip" id="chartTooltip"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+// ========================
+// INITIAL ERP STATE (Matches Image Data)
+// ========================
+const DEFAULT_STATE = {
+  stats: {
+    totalProperties: 250,
+    availableCount: 110,
+    soldCount: 90,
+    reservedCount: 50,
+    totalCustomers: 1200,
+    totalBookings: 420,
+    totalSales: 350,
+    totalCollection: 8250000
+  },
+  salesChart: {
+    'This Year': [
+      { month: 'Jan', bookings: 70, sales: 72, collection: 70 },
+      { month: 'Feb', bookings: 96, sales: 100, collection: 80 },
+      { month: 'Mar', bookings: 114, sales: 116, collection: 100 },
+      { month: 'Apr', bookings: 132, sales: 144, collection: 114 },
+      { month: 'May', bookings: 132, sales: 144, collection: 114 },
+      { month: 'Jun', bookings: 156, sales: 180, collection: 144 }
+    ],
+    'Last Year': [
+      { month: 'Jan', bookings: 55, sales: 60, collection: 52 },
+      { month: 'Feb', bookings: 74, sales: 78, collection: 65 },
+      { month: 'Mar', bookings: 90, sales: 92, collection: 82 },
+      { month: 'Apr', bookings: 108, sales: 115, collection: 95 },
+      { month: 'May', bookings: 118, sales: 124, collection: 105 },
+      { month: 'Jun', bookings: 135, sales: 148, collection: 128 }
+    ]
+  },
+  properties: [
+    { id: 'P-101', title: 'Luxury House', type: 'House', location: 'DHA Karachi', priceText: 'Rs. 2.5 Cr', priceNum: 25000000, size: '500 Sq. Yds', status: 'Available', featured: true, variant: 1 },
+    { id: 'P-102', title: 'Commercial Shop', type: 'Commercial', location: 'Main Boulevard', priceText: 'Rs. 1.2 Cr', priceNum: 12000000, size: '450 Sq. Ft', status: 'Reserved', featured: true, variant: 2 },
+    { id: 'P-103', title: 'Modern Villa', type: 'Villa', location: 'Bahria Town', priceText: 'Rs. 3.8 Cr', priceNum: 38000000, size: '1 Kanal', status: 'Sold', featured: true, variant: 3 },
+    { id: 'P-104', title: 'Plot #12', type: 'Plot', location: 'Sector C, DHA', priceText: 'Rs. 1.8 Cr', priceNum: 18000000, size: '10 Marla', status: 'Reserved', featured: false, variant: 1 },
+    { id: 'P-105', title: 'House #24', type: 'House', location: 'Gulberg III', priceText: 'Rs. 4.1 Cr', priceNum: 41000000, size: '1 Kanal', status: 'Sold', featured: false, variant: 3 },
+    { id: 'P-106', title: 'Flat #07', type: 'Apartment', location: 'Clifton Block 4', priceText: 'Rs. 95 Lac', priceNum: 9500000, size: '1800 Sq. Ft', status: 'Reserved', featured: false, variant: 2 },
+    { id: 'P-107', title: 'Shop #15', type: 'Commercial', location: 'Jinnah Avenue', priceText: 'Rs. 85 Lac', priceNum: 8500000, size: '320 Sq. Ft', status: 'Available', featured: false, variant: 2 }
+  ],
+  customers: [
+    { id: 'C-01', name: 'Ahmed Khan', phone: '0300-4129876', cnic: '42101-8837261-1', city: 'Karachi', properties: 'Plot #12', balance: 150000 },
+    { id: 'C-02', name: 'Sara Builders', phone: '0321-9845120', cnic: '35202-4491823-4', city: 'Lahore', properties: 'House #24', balance: 210000 },
+    { id: 'C-03', name: 'Ali Raza', phone: '0333-5512098', cnic: '42201-7712341-9', city: 'Karachi', properties: 'Flat #07', balance: 80000 },
+    { id: 'C-04', name: 'Usman Tariq', phone: '0345-2219834', cnic: '61101-3318291-5', city: 'Islamabad', properties: 'Shop #15', balance: 60000 }
+  ],
+  leads: [
+    { id: 'L-01', name: 'Bilal Sheikh', city: 'Karachi', phone: '0301-7741290', interest: 'Luxury House (DHA)', stage: 'New', date: '20-12-2026' },
+    { id: 'L-02', name: 'Zainab Enterprises', city: 'Lahore', phone: '0322-8821045', interest: 'Commercial Shop', stage: 'Site Visit', date: '19-12-2026' },
+    { id: 'L-03', name: 'Hamza Malik', city: 'Islamabad', phone: '0312-9045112', interest: 'Modern Villa', stage: 'Negotiation', date: '18-12-2026' }
+  ],
+  bookings: [
+    { id: 'BK-420', customer: 'Ahmed Khan', property: 'Plot #12', date: '12-12-2026', total: 'Rs. 1.8 Cr', downPayment: 'Rs. 25,00,000', status: 'Confirmed' },
+    { id: 'BK-419', customer: 'Sara Builders', property: 'House #24', date: '08-12-2026', total: 'Rs. 4.1 Cr', downPayment: 'Rs. 50,00,000', status: 'Confirmed' },
+    { id: 'BK-418', customer: 'Ali Raza', property: 'Flat #07', date: '02-12-2026', total: 'Rs. 95 Lac', downPayment: 'Rs. 15,00,000', status: 'Confirmed' }
+  ],
+  installments: [
+    { id: 'INS-1', customer: 'Ahmed Khan', property: 'Plot #12', dueDate: '21-12-2026', amount: 25000, status: 'Due' },
+    { id: 'INS-2', customer: 'Sara Builders', property: 'House #24', dueDate: '25-12-2026', amount: 35000, status: 'Due' },
+    { id: 'INS-3', customer: 'Ali Raza', property: 'Flat #07', dueDate: '28-12-2026', amount: 20000, status: 'Pending' },
+    { id: 'INS-4', customer: 'Usman Tariq', property: 'Shop #15', dueDate: '30-12-2026', amount: 15000, status: 'Pending' }
+  ],
+  payments: [
+    { id: 'PAY-901', customer: 'Sara Builders', property: 'House #24', date: '20-12-2026', method: 'Bank Transfer', amount: 50000 },
+    { id: 'PAY-900', customer: 'Ahmed Khan', property: 'Plot #12', date: '18-12-2026', method: 'Cheque', amount: 125000 },
+    { id: 'PAY-899', customer: 'Ali Raza', property: 'Flat #07', date: '15-12-2026', method: 'Online', amount: 75000 }
+  ],
+  activities: [
+    { type: 'booking', title: 'Booking Confirmed', desc: 'by Ahmed Khan for Plot #12', time: '2m ago' },
+    { type: 'payment', title: 'Payment Received', desc: 'Rs. 50,000 from Sara Builders', time: '10m ago' },
+    { type: 'lead', title: 'New Lead', desc: 'from Karachi', time: '15m ago' },
+    { type: 'reminder', title: 'Installment Reminder', desc: 'for Ali Raza (Due: 28-12-2026)', time: '1h ago' }
+  ],
+  notifications: [
+    { id: 1, text: 'Plot #12 installment due tomorrow (Ahmed Khan)', read: false },
+    { id: 2, text: 'New lead received from DHA Karachi', read: false },
+    { id: 3, text: 'Payment Rs. 50,000 verified from Sara Builders', read: false }
+  ],
+  staff: [
+    { name: 'Kamran Siddiqui', role: 'Super Admin', branch: 'Head Office', status: 'Active' },
+    { name: 'Faisal Mahmood', role: 'Sales Manager', branch: 'DHA Karachi', status: 'Active' },
+    { name: 'Hina Aslam', role: 'Accounts Officer', branch: 'Bahria Town', status: 'Active' }
+  ],
+  documents: [
+    { id: 'DOC-01', title: 'Allotment Letter — Plot #12', customer: 'Ahmed Khan', date: '12-12-2026', type: 'Allotment' },
+    { id: 'DOC-02', title: 'Sale Agreement — House #24', customer: 'Sara Builders', date: '08-12-2026', type: 'Agreement' },
+    { id: 'DOC-03', title: 'Payment Receipt #901', customer: 'Sara Builders', date: '20-12-2026', type: 'Receipt' }
+  ]
+};
+
+let erpState = loadState();
+let currentView = 'dashboard';
+let selectedChartRange = 'This Year';
+
+function loadState() {
+  try {
+    const saved = localStorage.getItem('korvexa_erp_state_v1');
+    if (saved) return JSON.parse(saved);
+  } catch (e) {}
+  return JSON.parse(JSON.stringify(DEFAULT_STATE));
+}
+
+function saveState() {
+  try {
+    localStorage.setItem('korvexa_erp_state_v1', JSON.stringify(erpState));
+  } catch (e) {}
+}
+
+// ========================
+// NAVIGATION ITEMS
+// ========================
+const NAV_ITEMS = [
+  { id: 'dashboard', label: 'Dashboard', icon: `<path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"/>` },
+  { id: 'properties', label: 'Property Management', chevron: true, icon: `<path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-4h6v4"/>` },
+  { id: 'customers', label: 'Customer Management', icon: `<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>` },
+  { id: 'leads', label: 'Leads Management', icon: `<path d="M6 3v7a6 6 0 0 0 12 0V3M4 3h4M16 3h4"/>` },
+  { id: 'bookings', label: 'Booking Management', icon: `<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 15l2 2 4-4"/>` },
+  { id: 'installments', label: 'Installment Management', icon: `<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M12 11v6M9.5 13.5c0-1 1-1.5 2.5-1.5s2.5.5 2.5 1.5-1 1.5-2.5 1.5-2.5.5-2.5 1.5 1 1.5 2.5 1.5 2.5-.5 2.5-1.5"/>` },
+  { id: 'payments', label: 'Payment & Recovery', icon: `<rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/>` },
+  { id: 'ledger', label: 'Customer Ledger', icon: `<path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/>` },
+  { id: 'commissions', label: 'Sales & Commission', icon: `<polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>` },
+  { id: 'documents', label: 'Documents Management', icon: `<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>` },
+  { id: 'reports', label: 'Reports & Analytics', icon: `<line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>` },
+  { id: 'staff', label: 'Staff & User Management', icon: `<circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><circle cx="19" cy="8" r="2.5"/><path d="M17 14h4a2 2 0 0 1 2 2v5"/>` },
+  { id: 'notifications', label: 'Notifications & Reminders', icon: `<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>` },
+  { divider: true },
+  { id: 'settings', label: 'Settings', icon: `<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>` },
+  { id: 'logout', label: 'Logout', icon: `<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>` }
+];
+
+function renderNav() {
+  const nav = document.getElementById('navList');
+  nav.innerHTML = NAV_ITEMS.map(item => {
+    if (item.divider) return `<div class="nav-divider"></div>`;
+    const active = currentView === item.id ? 'active' : '';
+    return `
+      <div class="nav-item ${active}" onclick="handleNavClick('${item.id}')">
+        <svg viewBox="0 0 24 24">${item.icon}</svg>
+        <span>${item.label}</span>
+        ${item.chevron ? `<span class="nav-chevron">&rsaquo;</span>` : ''}
+      </div>
+    `;
+  }).join('');
+}
+
+function handleNavClick(id) {
+  if (id === 'logout') {
+    triggerLogout();
+    return;
+  }
+  switchView(id);
+  if (window.innerWidth <= 860) {
+    document.getElementById('sidebar').classList.add('mobile-hidden');
+  }
+}
+
+function switchView(viewId) {
+  currentView = viewId;
+  renderNav();
+  const titleEl = document.getElementById('pageHeaderTitle');
+  const found = NAV_ITEMS.find(n => n.id === viewId);
+  titleEl.textContent = viewId === 'dashboard' ? 'Korvexa Property ERP' : (found ? found.label : 'Korvexa Property ERP');
+  renderCurrentView();
+}
+
+// ========================
+// PROPERTY ARCHITECTURAL SVG ILLUSTRATIONS
+// ========================
+function getPropertySvg(variant = 1) {
+  if (variant === 1) {
+    return `
+    <svg viewBox="0 0 260 130" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#3c8ad6"/>
+          <stop offset="100%" stop-color="#b8dcfa"/>
+        </linearGradient>
+      </defs>
+      <rect width="260" height="130" fill="url(#sky1)"/>
+      <ellipse cx="55" cy="24" rx="28" ry="8" fill="#fff" opacity="0.6"/>
+      <ellipse cx="205" cy="30" rx="34" ry="9" fill="#fff" opacity="0.5"/>
+      <rect y="102" width="260" height="28" fill="#4f8c39"/>
+      <rect x="35" y="42" width="185" height="65" fill="#e8e2d5"/>
+      <rect x="28" y="38" width="115" height="8" fill="#2c2b29"/>
+      <rect x="135" y="28" width="92" height="10" fill="#1e1e1e"/>
+      <rect x="44" y="50" width="52" height="24" fill="#233747"/>
+      <rect x="47" y="53" width="46" height="18" fill="#f7d58b" opacity="0.55"/>
+      <rect x="148" y="42" width="64" height="32" fill="#233747"/>
+      <rect x="152" y="46" width="56" height="24" fill="#89b5d9"/>
+      <rect x="42" y="76" width="76" height="3" fill="#3a3a3a"/>
+      <rect x="44" y="80" width="60" height="26" fill="#233747"/>
+      <rect x="146" y="80" width="64" height="26" fill="#d3cab8"/>
+      <rect x="156" y="82" width="44" height="24" fill="#3b3832"/>
+      <circle cx="22" cy="88" r="16" fill="#2e6b27"/>
+      <circle cx="238" cy="85" r="18" fill="#296123"/>
+      <rect x="75" y="107" width="105" height="23" fill="#b7b1a3"/>
+    </svg>`;
+  }
+  if (variant === 2) {
+    return `
+    <svg viewBox="0 0 260 130" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#4e9be0"/>
+          <stop offset="100%" stop-color="#cce6fb"/>
+        </linearGradient>
+      </defs>
+      <rect width="260" height="130" fill="url(#sky2)"/>
+      <rect y="104" width="260" height="26" fill="#5e9643"/>
+      <rect x="42" y="34" width="176" height="72" fill="#ded7c8"/>
+      <rect x="36" y="28" width="188" height="8" fill="#252525"/>
+      <rect x="52" y="44" width="48" height="26" fill="#293d4f"/>
+      <rect x="108" y="44" width="48" height="26" fill="#293d4f"/>
+      <rect x="164" y="44" width="44" height="26" fill="#293d4f"/>
+      <rect x="55" y="47" width="42" height="20" fill="#fce09c" opacity="0.5"/>
+      <rect x="111" y="47" width="42" height="20" fill="#9bc5e6"/>
+      <rect x="48" y="75" width="164" height="4" fill="#2f2f2f"/>
+      <rect x="54" y="82" width="152" height="24" fill="#2c3e50"/>
+      <rect x="58" y="85" width="45" height="21" fill="#f7d58b" opacity="0.6"/>
+      <rect x="110" y="85" width="45" height="21" fill="#f7d58b" opacity="0.6"/>
+      <rect x="162" y="85" width="40" height="21" fill="#89b5d9"/>
+      <circle cx="24" cy="90" r="15" fill="#327029"/>
+      <circle cx="236" cy="92" r="16" fill="#2c6625"/>
+    </svg>`;
+  }
+  return `
+  <svg viewBox="0 0 260 130" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id="sky3" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#357ec7"/>
+        <stop offset="100%" stop-color="#b7dcf8"/>
+      </linearGradient>
+    </defs>
+    <rect width="260" height="130" fill="url(#sky3)"/>
+    <rect y="102" width="260" height="28" fill="#468333"/>
+    <rect x="30" y="38" width="198" height="68" fill="#ece6da"/>
+    <rect x="24" y="32" width="102" height="8" fill="#1d1d1d"/>
+    <rect x="132" y="24" width="100" height="9" fill="#2e2d2a"/>
+    <rect x="38" y="44" width="72" height="28" fill="#1f3140"/>
+    <rect x="42" y="48" width="64" height="20" fill="#fce19b" opacity="0.65"/>
+    <rect x="142" y="38" width="76" height="34" fill="#1f3140"/>
+    <rect x="146" y="42" width="68" height="26" fill="#9bc7ea"/>
+    <rect x="36" y="75" width="186" height="4" fill="#333"/>
+    <rect x="42" y="81" width="68" height="25" fill="#3d3a33"/>
+    <rect x="122" y="81" width="90" height="25" fill="#1f3140"/>
+    <rect x="126" y="84" width="82" height="19" fill="#fce19b" opacity="0.5"/>
+    <rect x="62" y="106" width="134" height="24" fill="#b7b1a3"/>
+    <circle cx="242" cy="88" r="17" fill="#285e21"/>
+  </svg>`;
+}
+
+// ========================
+// FORMATTERS
+// ========================
+function formatRs(num) {
+  return 'Rs. ' + Number(num).toLocaleString('en-US');
+}
+
+// ========================
+// RENDER DASHBOARD (EXACT IMAGE MATCH)
+// ========================
+function renderCurrentView() {
+  const container = document.getElementById('mainContent');
+  switch (currentView) {
+    case 'dashboard': renderDashboard(container); break;
+    case 'properties': renderPropertiesModule(container); break;
+    case 'customers': renderCustomersModule(container); break;
+    case 'leads': renderLeadsModule(container); break;
+    case 'bookings': renderBookingsModule(container); break;
+    case 'installments': renderInstallmentsModule(container); break;
+    case 'payments': renderPaymentsModule(container); break;
+    case 'ledger': renderLedgerModule(container); break;
+    case 'commissions': renderCommissionsModule(container); break;
+    case 'documents': renderDocumentsModule(container); break;
+    case 'reports': renderReportsModule(container); break;
+    case 'staff': renderStaffModule(container); break;
+    case 'notifications': renderNotificationsModule(container); break;
+    case 'settings': renderSettingsModule(container); break;
+    default: renderDashboard(container);
+  }
+}
+
+function renderDashboard(container) {
+  const s = erpState.stats;
+  const featured = erpState.properties.slice(0, 3);
+  const topInstallments = erpState.installments.slice(0, 4);
+  const topActivities = erpState.activities.slice(0, 4);
+
+  container.innerHTML = `
+    <!-- 5 KPI CARDS -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <div class="kpi-icon">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="#181818">
+              <path d="M12 3L2 12h3v8h5v-5h4v5h5v-8h3L12 3z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="kpi-label">Total Properties</div>
+            <div class="kpi-value">${s.totalProperties.toLocaleString()}</div>
+          </div>
+        </div>
+        <div class="kpi-footer" onclick="switchView('properties')">View Details &rarr;</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <div class="kpi-icon">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="#181818">
+              <circle cx="9" cy="7" r="3.2"/>
+              <path d="M3 19c0-3.2 2.7-5.5 6-5.5s6 2.3 6 5.5"/>
+              <circle cx="16.5" cy="8.5" r="2.5"/>
+              <path d="M15.5 13.8c2.4.4 4.5 2 4.5 4.7"/>
+              <circle cx="4.5" cy="9.5" r="2"/>
+            </svg>
+          </div>
+          <div>
+            <div class="kpi-label">Total Customers</div>
+            <div class="kpi-value">${s.totalCustomers.toLocaleString()}</div>
+          </div>
+        </div>
+        <div class="kpi-footer" onclick="switchView('customers')">View Details &rarr;</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <div class="kpi-icon">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#181818" stroke-width="2">
+              <rect x="3" y="4" width="18" height="17" rx="2"/>
+              <line x1="16" y1="2" x2="16" y2="6"/>
+              <line x1="8" y1="2" x2="8" y2="6"/>
+              <line x1="3" y1="10" x2="21" y2="10"/>
+              <rect x="7" y="13" width="3" height="2.5" fill="#181818"/>
+              <rect x="13" y="13" width="3" height="2.5" fill="#181818"/>
+            </svg>
+          </div>
+          <div>
+            <div class="kpi-label">Total Bookings</div>
+            <div class="kpi-value">${s.totalBookings.toLocaleString()}</div>
+          </div>
+        </div>
+        <div class="kpi-footer" onclick="switchView('bookings')">View Details &rarr;</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <div class="kpi-icon">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="#181818">
+              <path d="M16.5 6.5L13 10l-2-2-4.5 4.5L3 9l4-4 4 2 3-2 2.5 1.5z"/>
+              <path d="M2 12l5 5c1 1 2.5 1 3.5 0l5-5 4 3 2.5-3.5L17 7l-4 4-3.5-2.5L2 12z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="kpi-label">Total Sales</div>
+            <div class="kpi-value">${s.totalSales.toLocaleString()}</div>
+          </div>
+        </div>
+        <div class="kpi-footer" onclick="switchView('commissions')">View Details &rarr;</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <div class="kpi-icon">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="#181818">
+              <path d="M9 4h6l-1.5 3h-3L9 4z"/>
+              <path d="M12 7.5c-4.2 0-7 3.2-7 7.5 0 3.2 2.2 5 7 5s7-1.8 7-5c0-4.3-2.8-7.5-7-7.5z"/>
+              <text x="12" y="16.5" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#faf6ea">$</text>
+            </svg>
+          </div>
+          <div>
+            <div class="kpi-label">Total Collection</div>
+            <div class="kpi-value" style="font-size:20px">${formatRs(s.totalCollection)}</div>
+          </div>
+        </div>
+        <div class="kpi-footer" onclick="switchView('payments')">View Details &rarr;</div>
+      </div>
+    </section>
+
+    <!-- MIDDLE ROW: SALES OVERVIEW, PROPERTY STATUS, UPCOMING INSTALLMENTS -->
+    <section class="dash-middle-grid">
+      <!-- Sales Overview -->
+      <div class="panel-card">
+        <div class="panel-header">
+          <div class="panel-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <rect x="4" y="12" width="4" height="8" rx="1"/>
+              <rect x="10" y="6" width="4" height="14" rx="1"/>
+              <rect x="16" y="9" width="4" height="11" rx="1"/>
+            </svg>
+            <span>Sales Overview</span>
+          </div>
+          <select class="panel-select" onchange="changeSalesRange(this.value)">
+            <option value="This Year" ${selectedChartRange==='This Year'?'selected':''}>This Year</option>
+            <option value="Last Year" ${selectedChartRange==='Last Year'?'selected':''}>Last Year</option>
+          </select>
+        </div>
+        <div class="panel-body">
+          <div class="chart-legend">
+            <div class="legend-item"><span class="legend-dot" style="background:#b98a24"></span>Bookings</div>
+            <div class="legend-item"><span class="legend-dot" style="background:#181818"></span>Sales</div>
+            <div class="legend-item"><span class="legend-dot" style="background:#d9bd6e"></span>Collection</div>
+          </div>
+          <div id="salesBarChartBox"></div>
+        </div>
+      </div>
+
+      <!-- Property Status -->
+      <div class="panel-card">
+        <div class="panel-header">
+          <div class="panel-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="4" width="18" height="17" rx="2"/>
+              <line x1="8" y1="2" x2="8" y2="6"/>
+              <line x1="16" y1="2" x2="16" y2="6"/>
+              <line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+            <span>Property Status</span>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="donut-wrap" id="propertyDonutBox"></div>
+        </div>
+      </div>
+
+      <!-- Upcoming Installments -->
+      <div class="panel-card">
+        <div class="panel-header">
+          <div class="panel-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 22c1.1 0 2-.9 2-2h-4a2 2 0 002 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4a1.5 1.5 0 00-3 0v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
+            </svg>
+            <span>Upcoming Installments</span>
+          </div>
+          <button class="panel-action-btn" onclick="switchView('installments')">View All &rarr;</button>
+        </div>
+        <div class="panel-body" style="padding:10px 14px">
+          <table class="erp-table">
+            <thead>
+              <tr>
+                <th>Customer Name</th>
+                <th>Property</th>
+                <th>Due Date</th>
+                <th>Amount</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${topInstallments.map(ins => `
+                <tr>
+                  <td><strong>${ins.customer}</strong></td>
+                  <td>${ins.property}</td>
+                  <td>${ins.dueDate}</td>
+                  <td><strong>${formatRs(ins.amount)}</strong></td>
+                  <td>
+                    <span class="status-pill status-${ins.status.toLowerCase()}">${ins.status}</span>
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOTTOM ROW: RECENT ACTIVITIES & FEATURED PROPERTIES -->
+    <section class="dash-bottom-grid">
+      <!-- Recent Activities -->
+      <div class="panel-card">
+        <div class="panel-header">
+          <div class="panel-title">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+            </svg>
+            <span>Recent Activities</span>
+          </div>
+          <button class="panel-action-btn" onclick="switchView('notifications')">View All &rarr;</button>
+        </div>
+        <div class="panel-body" style="padding:8px 16px">
+          <div class="activity-list">
+            ${topActivities.map(act => {
+              let cls = 'act-green', sym = '&#10003;';
+              if (act.type === 'payment') { cls = 'act-blue'; sym = '&#9776;'; }
+              if (act.type === 'lead') { cls = 'act-gold'; sym = '+'; }
+              if (act.type === 'reminder') { cls = 'act-purple'; sym = '&#128276;'; }
+              return `
+                <div class="activity-item">
+                  <div class="act-icon ${cls}">${sym}</div>
+                  <div class="act-content">
+                    <div class="act-title">${act.title}</div>
+                    <div class="act-desc">${act.desc}</div>
+                  </div>
+                  <div class="act-time">${act.time}</div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Properties -->
+      <div class="panel-card">
+        <div class="panel-header">
+          <div class="panel-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 3L2 12h3v8h5v-5h4v5h5v-8h3L12 3z"/>
+            </svg>
+            <span>Featured Properties</span>
+          </div>
+          <button class="panel-action-btn" onclick="switchView('properties')">View All &rarr;</button>
+        </div>
+        <div class="panel-body">
+          <div class="featured-grid">
+            ${featured.map(prop => {
+              const badgeCls = prop.status === 'Available' ? 'badge-available' : prop.status === 'Reserved' ? 'badge-reserved' : 'badge-sold';
+              return `
+                <div class="prop-card">
+                  <div class="prop-thumb">
+                    ${getPropertySvg(prop.variant)}
+                    <span class="prop-badge ${badgeCls}">${prop.status}</span>
+                  </div>
+                  <div class="prop-info">
+                    <div class="prop-title">${prop.title}</div>
+                    <div class="prop-meta">
+                      <span class="prop-loc">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/></svg>
+                        ${prop.location}
+                      </span>
+                      <span class="prop-price">${prop.priceText}</span>
+                    </div>
+                    <button class="gold-btn" onclick="openPropertyModal('${prop.id}')">View Details &rarr;</button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      </div>
+    </section>
+  `;
+
+  drawSalesBarChart();
+  drawPropertyDonut();
+}
+
+function changeSalesRange(val) {
+  selectedChartRange = val;
+  drawSalesBarChart();
+}
+
+function drawSalesBarChart() {
+  const box = document.getElementById('salesBarChartBox');
+  if (!box) return;
+  const data = erpState.salesChart[selectedChartRange];
+  const W = 360, H = 175;
+  const padL = 32, padB = 24, padT = 10, padR = 10;
+  const chartW = W - padL - padR;
+  const chartH = H - padT - padB;
+  const maxVal = 200;
+
+  let svg = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">`;
+  // Horizontal grid lines & Y labels
+  [0, 50, 100, 150, 200].forEach(tick => {
+    const y = padT + chartH - (tick / maxVal) * chartH;
+    svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#ebe5d5" stroke-width="1"/>`;
+    svg += `<text x="${padL - 6}" y="${y + 4}" text-anchor="end" font-size="10" fill="#555">${tick}</text>`;
+  });
+  // Axis lines
+  svg += `<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + chartH}" stroke="#d1c8b0" stroke-width="1.2"/>`;
+  svg += `<line x1="${padL}" y1="${padT + chartH}" x2="${W - padR}" y2="${padT + chartH}" stroke="#d1c8b0" stroke-width="1.2"/>`;
+
+  const groupW = chartW / data.length;
+  const barW = 10;
+  const gap = 3;
+
+  data.forEach((d, i) => {
+    const cx = padL + i * groupW + groupW / 2;
+    const startX = cx - (barW * 3 + gap * 2) / 2;
+    const vals = [
+      { label: 'Bookings', v: d.bookings, color: '#b98a24' },
+      { label: 'Sales', v: d.sales, color: '#1a1a1a' },
+      { label: 'Collection', v: d.collection, color: '#d9bd6e' }
+    ];
+    vals.forEach((item, j) => {
+      const h = (item.v / maxVal) * chartH;
+      const x = startX + j * (barW + gap);
+      const y = padT + chartH - h;
+      svg += `<rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="3" fill="${item.color}" style="cursor:pointer"
+        onmousemove="showChartTip(event, '${d.month} • ${item.label}: ${item.v}')"
+        onmouseleave="hideChartTip()"/>`;
+    });
+    svg += `<text x="${cx}" y="${H - 6}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#333">${d.month}</text>`;
+  });
+
+  svg += `</svg>`;
+  box.innerHTML = svg;
+}
+
+function drawPropertyDonut() {
+  const box = document.getElementById('propertyDonutBox');
+  if (!box) return;
+  const { availableCount, soldCount, reservedCount, totalProperties } = erpState.stats;
+  const total = availableCount + soldCount + reservedCount || 1;
+  const r = 56;
+  const circ = 2 * Math.PI * r;
+
+  const soldLen = (soldCount / total) * circ;
+  const reservedLen = (reservedCount / total) * circ;
+  const availLen = (availableCount / total) * circ;
+
+  // Start at top (-90deg)
+  const soldOffset = 0;
+  const reservedOffset = -soldLen;
+  const availOffset = -(soldLen + reservedLen);
+
+  box.innerHTML = `
+    <div class="donut-svg-box">
+      <svg viewBox="0 0 150 150" style="width:100%;height:100%;transform:rotate(-90deg)">
+        <circle cx="75" cy="75" r="${r}" fill="none" stroke="#f0eadb" stroke-width="22"/>
+        <circle cx="75" cy="75" r="${r}" fill="none" stroke="#181818" stroke-width="22"
+          stroke-dasharray="${soldLen - 2} ${circ}" stroke-dashoffset="${soldOffset}"
+          style="cursor:pointer" onmousemove="showChartTip(event,'Sold: ${soldCount}')" onmouseleave="hideChartTip()"/>
+        <circle cx="75" cy="75" r="${r}" fill="none" stroke="#d9bd6e" stroke-width="22"
+          stroke-dasharray="${reservedLen - 2} ${circ}" stroke-dashoffset="${reservedOffset}"
+          style="cursor:pointer" onmousemove="showChartTip(event,'Reserved: ${reservedCount}')" onmouseleave="hideChartTip()"/>
+        <circle cx="75" cy="75" r="${r}" fill="none" stroke="#c29325" stroke-width="22"
+          stroke-dasharray="${availLen - 2} ${circ}" stroke-dashoffset="${availOffset}"
+          style="cursor:pointer" onmousemove="showChartTip(event,'Available: ${availableCount}')" onmouseleave="hideChartTip()"/>
+      </svg>
+      <div class="donut-center-text">
+        <div class="donut-center-num">${totalProperties}</div>
+        <div class="donut-center-sub">Total</div>
+      </div>
+    </div>
+    <div class="donut-legend-list">
+      <div class="donut-leg-item">
+        <span class="legend-dot" style="background:#c29325"></span>
+        <div><span class="donut-leg-title">Available</span><span class="donut-leg-count">(${availableCount})</span></div>
+      </div>
+      <div class="donut-leg-item">
+        <span class="legend-dot" style="background:#181818"></span>
+        <div><span class="donut-leg-title">Sold</span><span class="donut-leg-count">(${soldCount})</span></div>
+      </div>
+      <div class="donut-leg-item">
+        <span class="legend-dot" style="background:#d9bd6e"></span>
+        <div><span class="donut-leg-title">Reserved</span><span class="donut-leg-count">(${reservedCount})</span></div>
+      </div>
+    </div>
+  `;
+}
+
+// ========================
+// OTHER ERP MODULES (FULL FUNCTIONALITY)
+// ========================
+function renderPropertiesModule(container) {
+  container.innerHTML = `
+    <div class="module-toolbar">
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <input class="search-input" id="propSearch" placeholder="Search properties..." oninput="filterPropsTable()"/>
+        <select class="form-control" id="propStatusFilter" onchange="filterPropsTable()" style="width:150px">
+          <option value="All">All Statuses</option>
+          <option value="Available">Available</option>
+          <option value="Reserved">Reserved</option>
+          <option value="Sold">Sold</option>
+        </select>
+      </div>
+      <button class="gold-btn" onclick="openAddPropertyModal()">+ Add New Property</button>
+    </div>
+    <div class="panel-card">
+      <div class="panel-header">
+        <div class="panel-title"><span>All Properties (${erpState.properties.length})</span></div>
+      </div>
+      <div class="panel-body" style="overflow-x:auto">
+        <table class="erp-table" id="propsTable">
+          <thead>
+            <tr>
+              <th>ID</th><th>Title</th><th>Type</th><th>Location</th><th>Size</th><th>Price</th><th>Status</th><th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${erpState.properties.map(p => `
+              <tr data-status="${p.status}" data-text="${(p.id+' '+p.title+' '+p.location+' '+p.type).toLowerCase()}">
+                <td><strong>${p.id}</strong></td>
+                <td>${p.title}</td>
+                <td>${p.type}</td>
+                <td>${p.location}</td>
+                <td>${p.size}</td>
+                <td><strong>${p.priceText}</strong></td>
+                <td><span class="status-pill ${p.status==='Available'?'status-paid':p.status==='Reserved'?'status-pending':'status-due'}">${p.status}</span></td>
+                <td>
+                  <button class="btn-sm" onclick="openPropertyModal('${p.id}')">View</button>
+                  <button class="btn-sm" onclick="deleteProperty('${p.id}')" style="color:#c93b2b">Delete</button>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function filterPropsTable() {
+  const q = (document.getElementById('propSearch')?.value || '').toLowerCase();
+  const st = document.getElementById('propStatusFilter')?.value || 'All';
+  document.querySelectorAll('#propsTable tbody tr').forEach(tr => {
+    const matchText = tr.dataset.text.includes(q);
+    const matchSt = st === 'All' || tr.dataset.status === st;
+    tr.style.display = matchText && matchSt ? '' : 'none';
+  });
+}
+
+function renderCustomersModule(container) {
+  container.innerHTML = `
+    <div class="module-toolbar">
+      <input class="search-input" placeholder="Search customer..." oninput="filterSimpleTable(this.value,'custTable')"/>
+      <button class="gold-btn" onclick="openAddCustomerModal()">+ Add Customer</button>
+    </div>
+    <div class="panel-card">
+      <div class="panel-header"><div class="panel-title"><span>Customer Directory</span></div></div>
+      <div class="panel-body" style="overflow-x:auto">
+        <table class="erp-table" id="custTable">
+          <thead><tr><th>ID</th><th>Name</th><th>Phone</th><th>CNIC</th><th>City</th><th>Property</th><th>Remaining</th></tr></thead>
+          <tbody>
+            ${erpState.customers.map(c => `
+              <tr>
+                <td><strong>${c.id}</strong></td><td><strong>${c.name}</strong></td><td>${c.phone}</td>
+                <td>${c.cnic}</td><td>${c.city}</td><td>${c.properties}</td>
+                <td><strong>${formatRs(c.balance)}</strong></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function renderLeadsModule(container) {
+  container.innerHTML = `
+    <div class="module-toolbar">
+      <input class="search-input" placeholder="Search leads..." oninput="filterSimpleTable(this.value,'leadsTable')"/>
+      <button class="gold-btn" onclick="openAddLeadModal()">+ Add New Lead</button>
+    </div>
+    <div class="panel-card">
+      <div class="panel-header"><div class="panel-title"><span>Leads Pipeline</span></div></div>
+      <div class="panel-body" style="overflow-x:auto">
+        <table class="erp-table" id="leadsTable">
+          <thead><tr><th>ID</th><th>Lead Name</th><th>City</th><th>Phone</th><th>Interested In</th><th>Stage</th><th>Date</th></tr></thead>
+          <tbody>
+            ${erpState.leads.map((l, idx) => `
+              <tr>
+                <td><strong>${l.id}</strong></td><td><strong>${l.name}</strong></td><td>${l.city}</td><td>${l.phone}</td><td>${l.interest}</td>
+                <td>
+                  <select class="form-control" style="padding:3px 6px;font-size:12px" onchange="updateLeadStage(${idx}, this.value)">
+                    ${['New','Contacted','Site Visit','Negotiation','Converted'].map(st => `<option ${l.stage===st?'selected':''}>${st}</option>`).join('')}
+                  </select>
+                </td>
+                <td>${l.date}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function updateLeadStage(idx, val) {
+  erpState.leads[idx].stage = val;
+  saveState();
+  showToast('Lead stage updated to ' + val);
+}
+
+function renderBookingsModule(container) {
+  container.innerHTML = `
+    <div class="module-toolbar">
+      <input class="search-input" placeholder="Search bookings..." oninput="filterSimpleTable(this.value,'bookingsTable')"/>
+      <button class="gold-btn" onclick="openAddBookingModal()">+ New Booking</button>
+    </div>
+    <div class="panel-card">
+      <div class="panel-header"><div class="panel-title"><span>Property Bookings</span></div></div>
+      <div class="panel-body" style="overflow-x:auto">
+        <table class="erp-table" id="bookingsTable">
+          <thead><tr><th>Booking #</th><th>Customer</th><th>Property</th><th>Date</th><th>Total Price</th><th>Down Payment</th><th>Status</th></tr></thead>
+          <tbody>
+            ${erpState.bookings.map(b => `
+              <tr>
+                <td><strong>${b.id}</strong></td><td>${b.customer}</td><td>${b.property}</td><td>${b.date}</td>
+                <td>${b.total}</td><td><strong>${b.downPayment}</strong></td>
+                <td><span class="status-pill status-paid">${b.status}</span></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function renderInstallmentsModule(container) {
+  container.innerHTML = `
+    <div class="module-toolbar">
+      <input class="search-input" placeholder="Search installment..." oninput="filterSimpleTable(this.value,'insTable')"/>
+      <button class="gold-btn" onclick="openAddInstallmentModal()">+ Add Installment</button>
+    </div>
+    <div class="panel-card">
+      <div class="panel-header"><div class="panel-title"><span>Installment Schedule</span></div></div>
+      <div class="panel-body" style="overflow-x:auto">
+        <table class="erp-table" id="insTable">
+          <thead><tr><th>Customer Name</th><th>Property</th><th>Due Date</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody>
+            ${erpState.installments.map((ins, i) => `
+              <tr>
+                <td><strong>${ins.customer}</strong></td>
+                <td>${ins.property}</td>
+                <td>${ins.dueDate}</td>
+                <td><strong>${formatRs(ins.amount)}</strong></td>
+                <td><span class="status-pill status-${ins.status.toLowerCase()}">${ins.status}</span></td>
+                <td>
+                  ${ins.status !== 'Paid'
+                    ? `<button class="btn-sm" onclick="markInstallmentPaid(${i})">Mark Paid</button>`
+                    : `<span style="color:#1c7c42;font-weight:700;font-size:12px">&#10003; Collected</span>`}
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function markInstallmentPaid(index) {
+  const ins = erpState.installments[index];
+  if (!ins || ins.status === 'Paid') return;
+  ins.status = 'Paid';
+  erpState.stats.totalCollection += Number(ins.amount);
+  erpState.payments.unshift({
+    id: 'PAY-' + (902 + erpState.payments.length),
+    customer: ins.customer,
+    property: ins.property,
+    date: new Date().toLocaleDateString('en-GB').replace(/\//g, '-'),
+    method: 'Cash / Bank',
+    amount: ins.amount
+  });
+  erpState.activities.unshift({
+    type: 'payment',
+    title: 'Payment Received',
+    desc: `${formatRs(ins.amount)} from ${ins.customer}`,
+    time: 'Just now'
+  });
+  saveState();
+  showToast('Installment marked Paid & Total Collection updated!');
+  renderCurrentView();
+}
+
+function renderPaymentsModule(container) {
+  container.innerHTML = `
+    <div class="module-toolbar">
+      <input class="search-input" placeholder="Search payment..." oninput="filterSimpleTable(this.value,'payTable')"/>
+      <button class="gold-btn" onclick="openRecordPaymentModal()">+ Record Payment</button>
+    </div>
+    <div class="panel-card">
+      <div class="panel-header"><div class="panel-title"><span>Payment &amp; Recovery Log (Total: ${formatRs(erpState.stats.totalCollection)})</span></div></div>
+      <div class="panel-body" style="overflow-x:auto">
+        <table class="erp-table" id="payTable">
+          <thead><tr><th>Receipt #</th><th>Customer</th><th>Property</th><th>Date</th><th>Method</th><th>Amount</th></tr></thead>
+          <tbody>
+            ${erpState.payments.map(p => `
+              <tr>
+                <td><strong>${p.id}</strong></td><td>${p.customer}</td><td>${p.property}</td>
+                <td>${p.date}</td><td>${p.method}</td><td><strong>${formatRs(p.amount)}</strong></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function renderLedgerModule(container) {
+  const custOpts = erpState.customers.map(c => `<option value="${c.name}">${c.name} (${c.properties})</option>`).join('');
+  container.innerHTML = `
+    <div class="module-toolbar">
+      <div style="display:flex;align-items:center;gap:10px">
+        <strong>Select Customer:</strong>
+        <select class="form-control" id="ledgerSelect" onchange="updateLedgerView()" style="width:260px">${custOpts}</select>
+      </div>
+    </div>
+    <div class="panel-card">
+      <div class="panel-header"><div class="panel-title"><span>Customer Account Statement</span></div></div>
+      <div class="panel-body" id="ledgerBody"></div>
+    </div>
+  `;
+  updateLedgerView();
+}
+
+function updateLedgerView() {
+  const name = document.getElementById('ledgerSelect')?.value;
+  const cust = erpState.customers.find(c => c.name === name) || erpState.customers[0];
+  const pays = erpState.payments.filter(p => p.customer === cust.name);
+  const ins = erpState.installments.filter(i => i.customer === cust.name);
+  document.getElementById('ledgerBody').innerHTML = `
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:14px;padding:10px;background:#faf6eb;border-radius:8px;border:1px solid #e6dabf">
+      <div><strong>Customer:</strong> ${cust.name} &nbsp;|&nbsp; <strong>Phone:</strong> ${cust.phone}</div>
+      <div><strong>Property:</strong> ${cust.properties} &nbsp;|&nbsp; <strong>Balance Due:</strong> <span style="color:#c93b2b;font-weight:800">${formatRs(cust.balance)}</span></div>
+    </div>
+    <table class="erp-table">
+      <thead><tr><th>Date</th><th>Description</th><th>Type</th><th>Amount</th></tr></thead>
+      <tbody>
+        ${pays.map(p => `<tr><td>${p.date}</td><td>Receipt ${p.id} (${p.method})</td><td><span class="status-pill status-paid">Credit</span></td><td><strong>${formatRs(p.amount)}</strong></td></tr>`).join('')}
+        ${ins.map(i => `<tr><td>${i.dueDate}</td><td>Installment — ${i.property}</td><td><span class="status-pill status-${i.status.toLowerCase()}">${i.status}</span></td><td><strong>${formatRs(i.amount)}</strong></td></tr>`).join('')}
+      </tbody>
+    </table>
+  `;
+}
+
+function renderCommissionsModule(container) {
+  container.innerHTML = `
+    <div class="panel-card">
+      <div class="panel-header"><div class="panel-title"><span>Sales &amp; Agent Commission Summary</span></div></div>
+      <div class="panel-body">
+        <table class="erp-table">
+          <thead><tr><th>Agent Name</th><th>Total Deals</th><th>Sales Volume</th><th>Commission (2%)</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Faisal Mahmood</strong></td><td>142</td><td>Rs. 42.5 Cr</td><td><strong>Rs. 85,00,000</strong></td><td><span class="status-pill status-paid">Approved</span></td></tr>
+            <tr><td><strong>Tariq Jamil</strong></td><td>118</td><td>Rs. 31.0 Cr</td><td><strong>Rs. 62,00,000</strong></td><td><span class="status-pill status-paid">Approved</span></td></tr>
+            <tr><td><strong>Nadia Khan</strong></td><td>90</td><td>Rs. 24.2 Cr</td><td><strong>Rs. 48,40,000</strong></td><td><span class="status-pill status-pending">Processing</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function renderDocumentsModule(container) {
+  container.innerHTML = `
+    <div class="panel-card">
+      <div class="panel-header"><div class="panel-title"><span>Documents &amp; Agreements Vault</span></div></div>
+      <div class="panel-body">
+        <table class="erp-table">
+          <thead><tr><th>Doc ID</th><th>Document Title</th><th>Customer</th><th>Type</th><th>Date</th><th>Action</th></tr></thead>
+          <tbody>
+            ${erpState.documents.map(d => `
+              <tr>
+                <td><strong>${d.id}</strong></td><td>${d.title}</td><td>${d.customer}</td><td>${d.type}</td><td>${d.date}</td>
+                <td><button class="btn-sm" onclick="showToast('Document ${d.id} ready for print!')">Print / View</button></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function renderReportsModule(container) {
+  container.innerHTML = `
+    <div class="kpi-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+      <div class="kpi-card">
+        <div class="kpi-label">Occupancy / Sold Rate</div>
+        <div class="kpi-value">${Math.round((erpState.stats.soldCount / erpState.stats.totalProperties) * 100)}% Sold</div>
+        <div class="kpi-footer" style="margin-top:10px" onclick="exportCsv('properties')">Export Properties CSV</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Pending Installments Value</div>
+        <div class="kpi-value">${formatRs(erpState.installments.filter(i=>i.status!=='Paid').reduce((a,b)=>a+Number(b.amount),0))}</div>
+        <div class="kpi-footer" style="margin-top:10px" onclick="exportCsv('installments')">Export Installments CSV</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Total Recovered Cash</div>
+        <div class="kpi-value">${formatRs(erpState.stats.totalCollection)}</div>
+        <div class="kpi-footer" style="margin-top:10px" onclick="exportCsv('payments')">Export Payments CSV</div>
+      </div>
+    </div>
+  `;
+}
+
+function renderStaffModule(container) {
+  container.innerHTML = `
+    <div class="module-toolbar">
+      <div style="font-weight:700">Active ERP Users</div>
+      <button class="gold-btn" onclick="openAddStaffModal()">+ Add Staff Member</button>
+    </div>
+    <div class="panel-card">
+      <div class="panel-header"><div class="panel-title"><span>Staff &amp; Role Management</span></div></div>
+      <div class="panel-body">
+        <table class="erp-table">
+          <thead><tr><th>Name</th><th>Role</th><th>Branch</th><th>Status</th></tr></thead>
+          <tbody>
+            ${erpState.staff.map(st => `
+              <tr><td><strong>${st.name}</strong></td><td>${st.role}</td><td>${st.branch}</td><td><span class="status-pill status-paid">${st.status}</span></td></tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function renderNotificationsModule(container) {
+  container.innerHTML = `
+    <div class="panel-card">
+      <div class="panel-header">
+        <div class="panel-title"><span>Activity Log &amp; Reminders</span></div>
+        <button class="panel-action-btn" onclick="markAllNotifRead()">Mark All Read</button>
+      </div>
+      <div class="panel-body">
+        ${erpState.activities.map(a => `
+          <div class="activity-item">
+            <div class="act-icon act-gold">&#128276;</div>
+            <div class="act-content"><div class="act-title">${a.title}</div><div class="act-desc">${a.desc}</div></div>
+            <div class="act-time">${a.time}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function renderSettingsModule(container) {
+  container.innerHTML = `
+    <div class="panel-card" style="max-width:600px">
+      <div class="panel-header"><div class="panel-title"><span>ERP System Settings</span></div></div>
+      <div class="panel-body" style="display:flex;flex-direction:column;gap:14px">
+        <div class="form-group"><label>Company Name</label><input class="form-control" value="Korvexa Solution"/></div>
+        <div class="form-group"><label>Currency Symbol</label><input class="form-control" value="Rs."/></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="gold-btn" onclick="showToast('Settings saved successfully!')">Save Preferences</button>
+          <button class="btn-dark" onclick="resetDemoData()">Reset Default Demo Data</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// ========================
+// MODALS & ACTIONS
+// ========================
+function openModal(title, html) {
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalBody').innerHTML = html;
+  document.getElementById('modalBackdrop').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('modalBackdrop').classList.remove('open');
+}
+
+function openPropertyModal(id) {
+  const prop = erpState.properties.find(p => p.id === id);
+  if (!prop) return;
+  openModal(`${prop.title} (${prop.id})`, `
+    <div style="border-radius:10px;overflow:hidden;height:150px;border:1px solid #e5dac0">${getPropertySvg(prop.variant)}</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:13px">
+      <div><strong>Location:</strong> ${prop.location}</div>
+      <div><strong>Price:</strong> ${prop.priceText}</div>
+      <div><strong>Type:</strong> ${prop.type}</div>
+      <div><strong>Area Size:</strong> ${prop.size}</div>
+      <div><strong>Status:</strong> ${prop.status}</div>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:6px">
+      <button class="gold-btn" style="flex:1" onclick="closeModal();switchView('bookings')">Book This Property</button>
+      <button class="btn-dark" onclick="closeModal()">Close</button>
+    </div>
+  `);
+}
+
+function openAddPropertyModal() {
+  openModal('Add New Property', `
+    <div class="form-group"><label>Property Title</label><input id="npTitle" class="form-control" placeholder="e.g. Corner Plot #45"/></div>
+    <div class="form-group"><label>Type</label><select id="npType" class="form-control"><option>House</option><option>Plot</option><option>Commercial</option><option>Villa</option><option>Apartment</option></select></div>
+    <div class="form-group"><label>Location</label><input id="npLoc" class="form-control" placeholder="e.g. DHA Phase 6"/></div>
+    <div class="form-group"><label>Size</label><input id="npSize" class="form-control" placeholder="e.g. 1 Kanal"/></div>
+    <div class="form-group"><label>Price Label</label><input id="npPrice" class="form-control" placeholder="e.g. Rs. 2.2 Cr"/></div>
+    <div class="form-group"><label>Status</label><select id="npStatus" class="form-control"><option>Available</option><option>Reserved</option><option>Sold</option></select></div>
+    <button class="gold-btn" onclick="saveNewProperty()">Save Property</button>
+  `);
+}
+
+function saveNewProperty() {
+  const title = document.getElementById('npTitle').value.trim();
+  const loc = document.getElementById('npLoc').value.trim();
+  const priceText = document.getElementById('npPrice').value.trim() || 'Rs. 1.5 Cr';
+  const status = document.getElementById('npStatus').value;
+  if (!title || !loc) return showToast('Please enter title and location!');
+
+  erpState.properties.unshift({
+    id: 'P-' + (108 + erpState.properties.length),
+    title,
+    type: document.getElementById('npType').value,
+    location: loc,
+    size: document.getElementById('npSize').value || '10 Marla',
+    priceText,
+    priceNum: 15000000,
+    status,
+    variant: (erpState.properties.length % 3) + 1
+  });
+  erpState.stats.totalProperties++;
+  if (status === 'Available') erpState.stats.availableCount++;
+  else if (status === 'Reserved') erpState.stats.reservedCount++;
+  else erpState.stats.soldCount++;
+  saveState();
+  closeModal();
+  renderCurrentView();
+  showToast('New property added!');
+}
+
+function deleteProperty(id) {
+  const idx = erpState.properties.findIndex(p => p.id === id);
+  if (idx > -1) {
+    erpState.properties.splice(idx, 1);
+    erpState.stats.totalProperties = Math.max(0, erpState.stats.totalProperties - 1);
+    saveState();
+    renderCurrentView();
+    showToast('Property removed.');
+  }
+}
+
+function openAddCustomerModal() {
+  openModal('Add New Customer', `
+    <div class="form-group"><label>Customer Name</label><input id="ncName" class="form-control" placeholder="Full Name"/></div>
+    <div class="form-group"><label>Phone</label><input id="ncPhone" class="form-control" placeholder="0300-0000000"/></div>
+    <div class="form-group"><label>CNIC</label><input id="ncCnic" class="form-control" placeholder="42101-0000000-0"/></div>
+    <div class="form-group"><label>City</label><input id="ncCity" class="form-control" placeholder="Karachi / Lahore"/></div>
+    <button class="gold-btn" onclick="saveNewCustomer()">Save Customer</button>
+  `);
+}
+
+function saveNewCustomer() {
+  const name = document.getElementById('ncName').value.trim();
+  if (!name) return showToast('Enter customer name!');
+  erpState.customers.unshift({
+    id: 'C-0' + (erpState.customers.length + 1),
+    name,
+    phone: document.getElementById('ncPhone').value || '0300-1234567',
+    cnic: document.getElementById('ncCnic').value || '42101-1234567-1',
+    city: document.getElementById('ncCity').value || 'Karachi',
+    properties: 'New Account',
+    balance: 0
+  });
+  erpState.stats.totalCustomers++;
+  saveState();
+  closeModal();
+  renderCurrentView();
+  showToast('Customer added!');
+}
+
+function openAddLeadModal() {
+  openModal('Add New Lead', `
+    <div class="form-group"><label>Lead Name</label><input id="nlName" class="form-control"/></div>
+    <div class="form-group"><label>City</label><input id="nlCity" class="form-control" value="Karachi"/></div>
+    <div class="form-group"><label>Phone</label><input id="nlPhone" class="form-control"/></div>
+    <div class="form-group"><label>Interested Property</label><input id="nlInt" class="form-control" value="Luxury House"/></div>
+    <button class="gold-btn" onclick="saveNewLead()">Save Lead</button>
+  `);
+}
+
+function saveNewLead() {
+  const name = document.getElementById('nlName').value.trim();
+  if (!name) return showToast('Enter lead name!');
+  const city = document.getElementById('nlCity').value || 'Karachi';
+  erpState.leads.unshift({
+    id: 'L-0' + (erpState.leads.length + 1),
+    name, city,
+    phone: document.getElementById('nlPhone').value || '0300-0000000',
+    interest: document.getElementById('nlInt').value,
+    stage: 'New',
+    date: new Date().toLocaleDateString('en-GB').replace(/\//g, '-')
+  });
+  erpState.activities.unshift({ type: 'lead', title: 'New Lead', desc: `from ${city} (${name})`, time: 'Just now' });
+  saveState();
+  closeModal();
+  renderCurrentView();
+  showToast('New lead saved!');
+}
+
+function openAddBookingModal() {
+  openModal('Create Property Booking', `
+    <div class="form-group"><label>Customer Name</label><input id="nbCust" class="form-control" placeholder="e.g. Ahmed Khan"/></div>
+    <div class="form-group"><label>Property</label><input id="nbProp" class="form-control" placeholder="e.g. Plot #18"/></div>
+    <div class="form-group"><label>Total Price</label><input id="nbTotal" class="form-control" value="Rs. 1.5 Cr"/></div>
+    <div class="form-group"><label>Down Payment</label><input id="nbDown" class="form-control" value="Rs. 20,00,000"/></div>
+    <button class="gold-btn" onclick="saveNewBooking()">Confirm Booking</button>
+  `);
+}
+
+function saveNewBooking() {
+  const cust = document.getElementById('nbCust').value.trim();
+  const prop = document.getElementById('nbProp').value.trim();
+  if (!cust || !prop) return showToast('Fill customer and property!');
+  erpState.bookings.unshift({
+    id: 'BK-' + (421 + erpState.bookings.length),
+    customer: cust, property: prop,
+    date: new Date().toLocaleDateString('en-GB').replace(/\//g, '-'),
+    total: document.getElementById('nbTotal').value,
+    downPayment: document.getElementById('nbDown').value,
+    status: 'Confirmed'
+  });
+  erpState.stats.totalBookings++;
+  erpState.activities.unshift({ type: 'booking', title: 'Booking Confirmed', desc: `by ${cust} for ${prop}`, time: 'Just now' });
+  saveState();
+  closeModal();
+  renderCurrentView();
+  showToast('Booking confirmed!');
+}
+
+function openAddInstallmentModal() {
+  openModal('Schedule Installment', `
+    <div class="form-group"><label>Customer Name</label><input id="niCust" class="form-control"/></div>
+    <div class="form-group"><label>Property</label><input id="niProp" class="form-control"/></div>
+    <div class="form-group"><label>Due Date</label><input id="niDate" class="form-control" value="05-01-2027"/></div>
+    <div class="form-group"><label>Amount (Rs.)</label><input id="niAmt" type="number" class="form-control" value="25000"/></div>
+    <button class="gold-btn" onclick="saveNewInstallment()">Add Installment</button>
+  `);
+}
+
+function saveNewInstallment() {
+  const customer = document.getElementById('niCust').value.trim();
+  const property = document.getElementById('niProp').value.trim();
+  const amount = Number(document.getElementById('niAmt').value) || 25000;
+  if (!customer || !property) return showToast('Enter customer and property!');
+  erpState.installments.unshift({
+    id: 'INS-' + (erpState.installments.length + 1),
+    customer, property,
+    dueDate: document.getElementById('niDate').value,
+    amount, status: 'Pending'
+  });
+  saveState();
+  closeModal();
+  renderCurrentView();
+  showToast('Installment added!');
+}
+
+function openRecordPaymentModal() {
+  openModal('Record Payment', `
+    <div class="form-group"><label>Customer Name</label><input id="rpCust" class="form-control" value="Ahmed Khan"/></div>
+    <div class="form-group"><label>Property</label><input id="rpProp" class="form-control" value="Plot #12"/></div>
+    <div class="form-group"><label>Method</label><select id="rpMethod" class="form-control"><option>Bank Transfer</option><option>Cash</option><option>Cheque</option></select></div>
+    <div class="form-group"><label>Amount (Rs.)</label><input id="rpAmt" type="number" class="form-control" value="50000"/></div>
+    <button class="gold-btn" onclick="saveNewPayment()">Save Receipt</button>
+  `);
+}
+
+function saveNewPayment() {
+  const customer = document.getElementById('rpCust').value.trim();
+  const amount = Number(document.getElementById('rpAmt').value) || 0;
+  if (!customer || amount <= 0) return showToast('Enter valid details!');
+  erpState.payments.unshift({
+    id: 'PAY-' + (902 + erpState.payments.length),
+    customer,
+    property: document.getElementById('rpProp').value,
+    date: new Date().toLocaleDateString('en-GB').replace(/\//g, '-'),
+    method: document.getElementById('rpMethod').value,
+    amount
+  });
+  erpState.stats.totalCollection += amount;
+  erpState.activities.unshift({ type: 'payment', title: 'Payment Received', desc: `${formatRs(amount)} from ${customer}`, time: 'Just now' });
+  saveState();
+  closeModal();
+  renderCurrentView();
+  showToast('Payment recorded!');
+}
+
+function openAddStaffModal() {
+  openModal('Add Staff Member', `
+    <div class="form-group"><label>Full Name</label><input id="nsName" class="form-control"/></div>
+    <div class="form-group"><label>Role</label><select id="nsRole" class="form-control"><option>Sales Agent</option><option>Manager</option><option>Accountant</option></select></div>
+    <div class="form-group"><label>Branch</label><input id="nsBranch" class="form-control" value="DHA Karachi"/></div>
+    <button class="gold-btn" onclick="saveNewStaff()">Save Staff</button>
+  `);
+}
+
+function saveNewStaff() {
+  const name = document.getElementById('nsName').value.trim();
+  if (!name) return;
+  erpState.staff.push({ name, role: document.getElementById('nsRole').value, branch: document.getElementById('nsBranch').value, status: 'Active' });
+  saveState();
+  closeModal();
+  renderCurrentView();
+  showToast('Staff member added!');
+}
+
+function triggerLogout() {
+  closePopovers();
+  openModal('Session Locked', `
+    <p style="font-size:13.5px;color:#333;line-height:1.5">You have securely logged out of <strong>Korvexa Property ERP</strong>.</p>
+    <button class="gold-btn" onclick="closeModal();showToast('Welcome back, Admin!')">Log Back In as Admin</button>
+  `);
+}
+
+// ========================
+// UTILITIES
+// ========================
+function filterSimpleTable(q, tableId) {
+  const query = q.toLowerCase();
+  document.querySelectorAll(`#${tableId} tbody tr`).forEach(tr => {
+    tr.style.display = tr.textContent.toLowerCase().includes(query) ? '' : 'none';
+  });
+}
+
+function exportCsv(type) {
+  let rows = [];
+  if (type === 'properties') {
+    rows = [['ID', 'Title', 'Type', 'Location', 'Price', 'Status'], ...erpState.properties.map(p => [p.id, p.title, p.type, p.location, p.priceText, p.status])];
+  } else if (type === 'installments') {
+    rows = [['Customer', 'Property', 'DueDate', 'Amount', 'Status'], ...erpState.installments.map(i => [i.customer, i.property, i.dueDate, i.amount, i.status])];
+  } else {
+    rows = [['Receipt', 'Customer', 'Property', 'Date', 'Method', 'Amount'], ...erpState.payments.map(p => [p.id, p.customer, p.property, p.date, p.method, p.amount])];
+  }
+  const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+  const blob = new Blob([csv], { type: 'text/csv' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `korvexa-${type}.csv`;
+  a.click();
+  showToast(`Exported korvexa-${type}.csv`);
+}
+
+function resetDemoData() {
+  localStorage.removeItem('korvexa_erp_state_v1');
+  erpState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+  saveState();
+  renderCurrentView();
+  updateNotifBadge();
+  showToast('Demo data restored to original values.');
+}
+
+function showChartTip(e, text) {
+  const tip = document.getElementById('chartTooltip');
+  tip.textContent = text;
+  tip.style.display = 'block';
+  tip.style.left = (e.clientX + 12) + 'px';
+  tip.style.top = (e.clientY - 28) + 'px';
+}
+
+function hideChartTip() {
+  document.getElementById('chartTooltip').style.display = 'none';
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.display = 'block';
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => { t.style.display = 'none'; }, 2800);
+}
+
+// ========================
+// HEADER POPOVERS & SIDEBAR TOGGLE
+// ========================
+function updateNotifBadge() {
+  const unread = erpState.notifications.filter(n => !n.read).length;
+  const badge = document.getElementById('notifCount');
+  badge.textContent = unread;
+  badge.style.display = unread > 0 ? 'flex' : 'none';
+  document.getElementById('notifPopoverList').innerHTML = erpState.notifications.map(n => `
+    <div style="padding:7px 6px;border-bottom:1px solid #f2ede0;color:${n.read ? '#888' : '#181818'};font-weight:${n.read ? '400' : '600'}">
+      ${n.text}
+    </div>
+  `).join('');
+}
+
+function markAllNotifRead() {
+  erpState.notifications.forEach(n => n.read = true);
+  saveState();
+  updateNotifBadge();
+  showToast('All notifications marked as read.');
+}
+
+function closePopovers() {
+  document.getElementById('adminPopover').classList.remove('show');
+  document.getElementById('notifPopover').classList.remove('show');
+}
+
+document.getElementById('adminBtn').addEventListener('click', e => {
+  e.stopPropagation();
+  const pop = document.getElementById('adminPopover');
+  const open = pop.classList.contains('show');
+  closePopovers();
+  if (!open) pop.classList.add('show');
+});
+
+document.getElementById('notifBtn').addEventListener('click', e => {
+  e.stopPropagation();
+  const pop = document.getElementById('notifPopover');
+  const open = pop.classList.contains('show');
+  closePopovers();
+  if (!open) pop.classList.add('show');
+});
+
+document.addEventListener('click', closePopovers);
+
+document.getElementById('toggleSidebarBtn').addEventListener('click', () => {
+  const sb = document.getElementById('sidebar');
+  if (window.innerWidth <= 860) sb.classList.toggle('mobile-hidden');
+  else sb.classList.toggle('collapsed');
+});
+
+// ========================
+// INIT
+// ========================
+renderNav();
+updateNotifBadge();
+renderCurrentView();
+</script>
+</body>
+</html>
